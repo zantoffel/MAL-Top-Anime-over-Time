@@ -1,0 +1,765 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+	<title>Top Anime - MyAnimeList.net</title>
+    <meta name="Description" content="Start cataloging anime you've watched or manga you've read. Browse through our extensive anime and manga database. Get anime or manga suggestions, recommendations and reviews. View top rated anime and manga. Create anime and manga favorites. Tons more too!" />
+    <meta name="Keywords" content="anime, animelist, myanimelist, anime list, log anime seen, catalog anime watched, anime reviews, top anime, anime characters, favorite anime, anime discussion, anime information, manga series, manga information, top manga, mangalist, manga list, manga, manga reviews, voice actors, seiyuu" />
+    <meta name="Author" content="Garrett Gyssler">
+	
+		<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+		<script type="text/javascript" src="http://cdn.myanimelist.net/js/hover.v5.js"></script>
+		<script type="text/javascript" src="http://cdn.myanimelist.net/js/jquery.fancybox.pack.v1.js"></script>
+	
+				<link rel="stylesheet" href="http://cdn.myanimelist.net/css/myanimelist.v42.css" type="text/css" />
+			<link rel="stylesheet" type="text/css" href="http://cdn.myanimelist.net/css/mal.ridlayout.css" />
+	<script type="text/javascript" src="http://cdn.myanimelist.net/js/myanimelist.v18.js"></script>
+	<link rel="stylesheet" type="text/css" href="http://cdn.myanimelist.net/css/jquery.fancybox.v2.css" />
+	<link rel="stylesheet" type="text/css" href="http://cdn.myanimelist.net/css/dialog.v1.css" />
+	<link rel="search" type="application/opensearchdescription+xml" href="http://cdn.myanimelist.net/plugins/myanimelist.xml" title="MyAnimeList" />
+	
+	<link rel="shortcut icon" href="http://cdn.myanimelist.net/images/faviconv5.ico" />
+	
+	<!-- BEGIN TRIGGER TAG INITIALIZATION -->
+	<script type="text/javascript" src="http://cdn.triggertag.gorillanation.com/js/triggertag.js"></script>
+	<script type="text/javascript">getTrigger('4834');</script>
+	<!-- END TRIGGER TAG INITIALIZATION -->
+	<!-- GAM HEADER SCRIPT -->
+		<script type="text/javascript" src="http://partner.googleadservices.com/gampad/google_service.js">
+		</script>
+		<script type="text/javascript">
+		GS_googleAddAdSenseService("ca-pub-1304704158939332");
+		GS_googleEnableAllServices();
+		</script>
+		<script type="text/javascript">
+		GA_googleUseIframeRendering();
+		</script>
+	<!-- END OF GAM HEADER SCRIPT -->
+	
+</head>
+
+<body onload="">
+<div id="myanimelist">
+
+
+	<div id="headerSmall">
+		<a href="/">MyAnimeList.net</a>
+	</div>
+	
+<div id="menu">
+    
+    <div id="menu_right">
+    	
+        <div id="searchBar">
+
+        <input type="text" class="inputtext" id="topSearchText" value="Search" onkeydown="return ts_checkEnter(event);" size="30" /> 
+        <select id="topSearchValue" class="inputtext" onchange="ts_selection();">
+        <option value="0">Anime</option>
+        <option value="1">Manga</option>
+        <option value="2">Characters</option>
+        <option value="6">People</option>
+        <option value="3">Fansub Groups</option>
+        <option value="4">Clubs</option>
+        <option value="5">Users</option>
+        </select>
+        
+        <input type="image" src="http://cdn.myanimelist.net/images/magnify.gif" value="Search" onclick="ts_subSearch(5);" />
+        
+        </div>
+        
+	</div>
+	
+	<div id="menu_left">
+		<ul id="nav">
+						<li class="small"><a href="/anime.php">Anime</a>
+				<ul class="wider">
+										<li><a href="/reviews.php?t=anime">Reviews</a></li>
+					<li><a href="/recommendations.php?s=recentrecs&t=anime">Recommendations</a></li>
+					<li><a href="/topanime.php">Top Anime</a></li>
+					<li><a href="/fansub-groups.php">Fansub Groups</a></li>
+				</ul>
+			</li>
+			<li class="small"><a href="/manga.php">Manga</a>
+				<ul class="wider">
+										<li><a href="/reviews.php?t=manga">Reviews</a></li>
+					<li><a href="/recommendations.php?s=recentrecs&t=manga">Recommendations</a></li>
+					<li><a href="/topmanga.php">Top Manga</a></li>
+				</ul>
+			</li>
+			<li><a href="#">Community</a>
+				<ul>
+					<li><a href="/forum/">Forums</a></li>
+					<li><a href="/clubs.php">Clubs</a></li>
+					<li><a href="/blog.php">Blogs</a></li>
+					<li><a href="/users.php">Users</a></li>
+				</ul>
+			</li>
+			<li class="medium"><a href="#">Industry</a>
+				<ul class="wide">
+					<li><a href="/people.php">People</a></li>
+					<li><a href="/character.php">Characters</a></li>
+					<li><a href="/news.php">News</a></li>
+					<li><a href="/favorites.php">Top Favorites</a></li>
+				</ul>
+			</li>
+			
+			<li class="tiny"><a href="/register.php">Join</a></li>
+			<li class="smaller"><a href="/ajaxtb.php?login" id="malLogin">Login</a></li>
+						</ul>
+	</div>
+</div>
+
+<div id="contentWrapper">
+
+	<div id="roadblock">
+				<div class="ad230">
+						<script type="text/javascript">
+if ((typeof(f325922)=='undefined' || f325922 > 0) ) {
+if(typeof(gnm_ord)=='undefined') gnm_ord=Math.random()*10000000000000000; if(typeof(gnm_tile) == 'undefined') gnm_tile=1;
+document.write('<scr'+'ipt src="http://n4403ad.doubleclick.net/adj/gn.cr.myanimelist.net/ros;sect=ros;sz=230x90,963x90;tile='+(gnm_tile++)+';ord='+gnm_ord+'?" type="text/javascript"></scr'+'ipt>');
+} else {
+	GA_googleFillSlotWithSize("ca-pub-1304704158939332", "myanimelist_ros_230x90", 230, 90);
+}
+</script>
+						</div>
+				<div class="ad728">
+						<!-- 728x90 -->
+						<script type="text/javascript">
+						  if (typeof(gnm_ord)=='undefined' || (typeof(ad963_enabled)!= 'undefined' && ad963_enabled == false)) gnm_ord=Math.random()*10000000000000000;
+						  if (typeof(gnm_tile) == 'undefined') gnm_tile=1;
+						  document.write('<scr'+'ipt src="http://n4403ad.doubleclick.net/adj/gn.cr.myanimelist.net/ros;sect=ros;sz=728x90;dga=;dgg=;tile='+(gnm_tile++)+';ord=' + gnm_ord + ';?" type="text/javascript"></scr' + 'ipt>');
+						</script>
+						</div>
+				</div>
+	<h1>Top Anime</h1>
+	<div id="content">
+	
+	<div id="horiznav_nav">
+			<ul style="margin-right: 0; padding-right: 0;">
+			<li><a href="topanime.php" class="horiznav_active">All Anime</a></li>
+			<li><a  href="?type=tv">Top TV Series</a></li>
+			<li><a  href="?type=movie">Top Movies</a></li>
+			<li><a  href="?type=ova">Top OVAs</a></li>
+			<li><a  href="?type=special">Top Specials</a></li>
+			<li><a  href="?type=bypopularity">Most Popular</a></li>
+			</ul>
+	</div>
+	<div style="padding: 0 10px 10px 10px;">
+
+	<h2 style="font-size: 14px;">Top Anime Series  <a href="?type=&limit=30">Next 30</a></h2>
+	<table border="0" cellpadding="0" cellspacing="0" width="100%">
+    
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">1</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/9969/Gintama" class="hoverinfo_trigger" id="#area9969" rel="#info9969"><img src="http://cdn.myanimelist.net/images/anime/5/28589t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area9969">
+	<div id="info9969" rel="a9969" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/9969/Gintama" class="hoverinfo_trigger" id="#area9969" rel="#info9969"><strong>Gintama'</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=9969&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, ? eps, scored 9.48<br />
+				<span class="lightLink">5,392 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">2</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/5114/Fullmetal_Alchemist:_Brotherhood" class="hoverinfo_trigger" id="#area5114" rel="#info5114"><img src="http://cdn.myanimelist.net/images/anime/11/16029t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area5114">
+	<div id="info5114" rel="a5114" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/5114/Fullmetal_Alchemist:_Brotherhood" class="hoverinfo_trigger" id="#area5114" rel="#info5114"><strong>Fullmetal Alchemist: Brotherhood</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=5114&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 64 eps, scored 9.19<br />
+				<span class="lightLink">85,027 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">3</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/7311/Suzumiya_Haruhi_no_Shoushitsu" class="hoverinfo_trigger" id="#area7311" rel="#info7311"><img src="http://cdn.myanimelist.net/images/anime/9/24646t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area7311">
+	<div id="info7311" rel="a7311" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/7311/Suzumiya_Haruhi_no_Shoushitsu" class="hoverinfo_trigger" id="#area7311" rel="#info7311"><strong>Suzumiya Haruhi no Shoushitsu</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=7311&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 9.14<br />
+				<span class="lightLink">31,358 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">4</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/820/Legend_of_the_Galactic_Heroes" class="hoverinfo_trigger" id="#area820" rel="#info820"><img src="http://cdn.myanimelist.net/images/anime/13/13225t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area820">
+	<div id="info820" rel="a820" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/820/Legend_of_the_Galactic_Heroes" class="hoverinfo_trigger" id="#area820" rel="#info820"><strong>Legend of the Galactic Heroes</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=820&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			OVA, 110 eps, scored 9.12<br />
+				<span class="lightLink">12,027 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">5</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/918/Gintama" class="hoverinfo_trigger" id="#area918" rel="#info918"><img src="http://cdn.myanimelist.net/images/anime/2/10038t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area918">
+	<div id="info918" rel="a918" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/918/Gintama" class="hoverinfo_trigger" id="#area918" rel="#info918"><strong>Gintama</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=918&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 201 eps, scored 9.11<br />
+				<span class="lightLink">45,707 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">6</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/4181/Clannad:_After_Story" class="hoverinfo_trigger" id="#area4181" rel="#info4181"><img src="http://cdn.myanimelist.net/images/anime/13/24647t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area4181">
+	<div id="info4181" rel="a4181" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/4181/Clannad:_After_Story" class="hoverinfo_trigger" id="#area4181" rel="#info4181"><strong>Clannad: After Story</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=4181&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 24 eps, scored 9.10<br />
+				<span class="lightLink">62,260 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">7</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/2904/Code_Geass:_Hangyaku_no_Lelouch_R2" class="hoverinfo_trigger" id="#area2904" rel="#info2904"><img src="http://cdn.myanimelist.net/images/anime/7/18794t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area2904">
+	<div id="info2904" rel="a2904" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/2904/Code_Geass:_Hangyaku_no_Lelouch_R2" class="hoverinfo_trigger" id="#area2904" rel="#info2904"><strong>Code Geass: Hangyaku no Lelouch R2</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=2904&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 25 eps, scored 8.97<br />
+				<span class="lightLink">102,821 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">8</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/3784/Evangelion:_2.0_You_Can_(Not)_Advance" class="hoverinfo_trigger" id="#area3784" rel="#info3784"><img src="http://cdn.myanimelist.net/images/anime/8/18170t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area3784">
+	<div id="info3784" rel="a3784" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/3784/Evangelion:_2.0_You_Can_(Not)_Advance" class="hoverinfo_trigger" id="#area3784" rel="#info3784"><strong>Evangelion: 2.0 You Can (Not) Advance</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=3784&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.95<br />
+				<span class="lightLink">26,493 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">9</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/2001/Tengen_Toppa_Gurren_Lagann" class="hoverinfo_trigger" id="#area2001" rel="#info2001"><img src="http://cdn.myanimelist.net/images/anime/4/5123t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area2001">
+	<div id="info2001" rel="a2001" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/2001/Tengen_Toppa_Gurren_Lagann" class="hoverinfo_trigger" id="#area2001" rel="#info2001"><strong>Tengen Toppa Gurren Lagann</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=2001&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 27 eps, scored 8.92<br />
+				<span class="lightLink">88,967 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">10</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/263/Hajime_no_Ippo" class="hoverinfo_trigger" id="#area263" rel="#info263"><img src="http://cdn.myanimelist.net/images/anime/10/2025t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area263">
+	<div id="info263" rel="a263" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/263/Hajime_no_Ippo" class="hoverinfo_trigger" id="#area263" rel="#info263"><strong>Hajime no Ippo</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=263&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 76 eps, scored 8.92<br />
+				<span class="lightLink">25,169 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">11</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/44/Rurouni_Kenshin:_Tsuiokuhen" class="hoverinfo_trigger" id="#area44" rel="#info44"><img src="http://cdn.myanimelist.net/images/anime/9/13160t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area44">
+	<div id="info44" rel="a44" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/44/Rurouni_Kenshin:_Tsuiokuhen" class="hoverinfo_trigger" id="#area44" rel="#info44"><strong>Rurouni Kenshin: Tsuiokuhen</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=44&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			OVA, 4 eps, scored 8.92<br />
+				<span class="lightLink">39,367 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">12</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/1575/Code_Geass:_Hangyaku_no_Lelouch" class="hoverinfo_trigger" id="#area1575" rel="#info1575"><img src="http://cdn.myanimelist.net/images/anime/10/18746t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1575">
+	<div id="info1575" rel="a1575" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/1575/Code_Geass:_Hangyaku_no_Lelouch" class="hoverinfo_trigger" id="#area1575" rel="#info1575"><strong>Code Geass: Hangyaku no Lelouch</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=1575&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 25 eps, scored 8.88<br />
+				<span class="lightLink">126,541 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">13</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/4282/Kara_no_Kyoukai_5:_Mujun_Rasen" class="hoverinfo_trigger" id="#area4282" rel="#info4282"><img src="http://cdn.myanimelist.net/images/anime/11/21738t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area4282">
+	<div id="info4282" rel="a4282" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/4282/Kara_no_Kyoukai_5:_Mujun_Rasen" class="hoverinfo_trigger" id="#area4282" rel="#info4282"><strong>Kara no Kyoukai 5: Mujun Rasen</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=4282&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.86<br />
+				<span class="lightLink">25,001 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">14</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/3297/Aria_the_Origination" class="hoverinfo_trigger" id="#area3297" rel="#info3297"><img src="http://cdn.myanimelist.net/images/anime/8/11007t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area3297">
+	<div id="info3297" rel="a3297" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/3297/Aria_the_Origination" class="hoverinfo_trigger" id="#area3297" rel="#info3297"><strong>Aria the Origination</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=3297&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 13 eps, scored 8.86<br />
+				<span class="lightLink">13,397 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">15</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/457/Mushishi" class="hoverinfo_trigger" id="#area457" rel="#info457"><img src="http://cdn.myanimelist.net/images/anime/2/13207t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area457">
+	<div id="info457" rel="a457" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/457/Mushishi" class="hoverinfo_trigger" id="#area457" rel="#info457"><strong>Mushishi</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=457&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.85<br />
+				<span class="lightLink">47,874 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">16</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/1535/Death_Note" class="hoverinfo_trigger" id="#area1535" rel="#info1535"><img src="http://cdn.myanimelist.net/images/anime/9/9453t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1535">
+	<div id="info1535" rel="a1535" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/1535/Death_Note" class="hoverinfo_trigger" id="#area1535" rel="#info1535"><strong>Death Note</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=1535&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 37 eps, scored 8.84<br />
+				<span class="lightLink">158,811 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">17</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/245/Great_Teacher_Onizuka" class="hoverinfo_trigger" id="#area245" rel="#info245"><img src="http://cdn.myanimelist.net/images/anime/13/11460t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area245">
+	<div id="info245" rel="a245" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/245/Great_Teacher_Onizuka" class="hoverinfo_trigger" id="#area245" rel="#info245"><strong>Great Teacher Onizuka</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=245&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 43 eps, scored 8.84<br />
+				<span class="lightLink">59,653 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">18</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/5258/Hajime_no_Ippo:_New_Challenger" class="hoverinfo_trigger" id="#area5258" rel="#info5258"><img src="http://cdn.myanimelist.net/images/anime/6/12847t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area5258">
+	<div id="info5258" rel="a5258" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/5258/Hajime_no_Ippo:_New_Challenger" class="hoverinfo_trigger" id="#area5258" rel="#info5258"><strong>Hajime no Ippo: New Challenger</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=5258&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.83<br />
+				<span class="lightLink">14,901 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">19</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/1/Cowboy_Bebop" class="hoverinfo_trigger" id="#area1" rel="#info1"><img src="http://cdn.myanimelist.net/images/anime/4/19644t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1">
+	<div id="info1" rel="a1" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/1/Cowboy_Bebop" class="hoverinfo_trigger" id="#area1" rel="#info1"><strong>Cowboy Bebop</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=1&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.83<br />
+				<span class="lightLink">87,057 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">20</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/4565/Tengen_Toppa_Gurren_Lagann_Movie:_Lagann-hen" class="hoverinfo_trigger" id="#area4565" rel="#info4565"><img src="http://cdn.myanimelist.net/images/anime/12/19698t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area4565">
+	<div id="info4565" rel="a4565" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/4565/Tengen_Toppa_Gurren_Lagann_Movie:_Lagann-hen" class="hoverinfo_trigger" id="#area4565" rel="#info4565"><strong>Tengen Toppa Gurren Lagann Movie: Lagann-hen</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=4565&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.81<br />
+				<span class="lightLink">15,203 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">21</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/199/Spirited_Away" class="hoverinfo_trigger" id="#area199" rel="#info199"><img src="http://cdn.myanimelist.net/images/anime/1/199t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area199">
+	<div id="info199" rel="a199" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/199/Spirited_Away" class="hoverinfo_trigger" id="#area199" rel="#info199"><strong>Spirited Away</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=199&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.81<br />
+				<span class="lightLink">87,974 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">22</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/5205/Kara_no_Kyoukai_7:_Satsujin_Kousatsu_(Part_2)" class="hoverinfo_trigger" id="#area5205" rel="#info5205"><img src="http://cdn.myanimelist.net/images/anime/10/18174t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area5205">
+	<div id="info5205" rel="a5205" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/5205/Kara_no_Kyoukai_7:_Satsujin_Kousatsu_(Part_2)" class="hoverinfo_trigger" id="#area5205" rel="#info5205"><strong>Kara no Kyoukai 7: Satsujin Kousatsu (Part 2)</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=5205&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.77<br />
+				<span class="lightLink">19,794 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">23</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/19/Monster" class="hoverinfo_trigger" id="#area19" rel="#info19"><img src="http://cdn.myanimelist.net/images/anime/10/18793t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area19">
+	<div id="info19" rel="a19" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/19/Monster" class="hoverinfo_trigger" id="#area19" rel="#info19"><strong>Monster</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=19&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 74 eps, scored 8.77<br />
+				<span class="lightLink">38,302 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">24</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/2251/Baccano!" class="hoverinfo_trigger" id="#area2251" rel="#info2251"><img src="http://cdn.myanimelist.net/images/anime/3/14547t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area2251">
+	<div id="info2251" rel="a2251" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/2251/Baccano!" class="hoverinfo_trigger" id="#area2251" rel="#info2251"><strong>Baccano!</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=2251&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 13 eps, scored 8.75<br />
+				<span class="lightLink">58,462 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">25</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/4155/One_Piece:_Strong_World" class="hoverinfo_trigger" id="#area4155" rel="#info4155"><img src="http://cdn.myanimelist.net/images/anime/11/17607t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area4155">
+	<div id="info4155" rel="a4155" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/4155/One_Piece:_Strong_World" class="hoverinfo_trigger" id="#area4155" rel="#info4155"><strong>One Piece: Strong World</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=4155&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.74<br />
+				<span class="lightLink">11,697 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">26</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/2236/Toki_wo_Kakeru_Shoujo" class="hoverinfo_trigger" id="#area2236" rel="#info2236"><img src="http://cdn.myanimelist.net/images/anime/1/2432t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area2236">
+	<div id="info2236" rel="a2236" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/2236/Toki_wo_Kakeru_Shoujo" class="hoverinfo_trigger" id="#area2236" rel="#info2236"><strong>Toki wo Kakeru Shoujo</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=2236&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.74<br />
+				<span class="lightLink">56,740 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">27</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/164/Princess_Mononoke" class="hoverinfo_trigger" id="#area164" rel="#info164"><img src="http://cdn.myanimelist.net/images/anime/1/164t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area164">
+	<div id="info164" rel="a164" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/164/Princess_Mononoke" class="hoverinfo_trigger" id="#area164" rel="#info164"><strong>Princess Mononoke</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=164&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.74<br />
+				<span class="lightLink">69,614 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">28</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/7472/Gintama:_Shinyaku_Benizakura-hen" class="hoverinfo_trigger" id="#area7472" rel="#info7472"><img src="http://cdn.myanimelist.net/images/anime/4/28803t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area7472">
+	<div id="info7472" rel="a7472" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/7472/Gintama:_Shinyaku_Benizakura-hen" class="hoverinfo_trigger" id="#area7472" rel="#info7472"><strong>Gintama: Shinyaku Benizakura-hen</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=7472&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.73<br />
+				<span class="lightLink">4,851 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">29</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/877/Nana" class="hoverinfo_trigger" id="#area877" rel="#info877"><img src="http://cdn.myanimelist.net/images/anime/2/11232t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area877">
+	<div id="info877" rel="a877" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/877/Nana" class="hoverinfo_trigger" id="#area877" rel="#info877"><strong>Nana</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=877&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 47 eps, scored 8.71<br />
+				<span class="lightLink">43,667 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">30</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="http://myanimelist.net/anime/1698/Nodame_Cantabile" class="hoverinfo_trigger" id="#area1698" rel="#info1698"><img src="http://cdn.myanimelist.net/images/anime/9/11986t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1698">
+	<div id="info1698" rel="a1698" class="hoverinfo">
+	</div>
+	</div>
+	
+			 <a href="http://myanimelist.net/anime/1698/Nodame_Cantabile" class="hoverinfo_trigger" id="#area1698" rel="#info1698"><strong>Nodame Cantabile</strong></a> <a href="http://myanimelist.net/panel.php?go=add&selected_series_id=1698&hideLayout" title="Quick add anime to my list" class="Lightbox_AddEdit button_add">add</a>
+			 <div class="spaceit_pad">
+			TV, 23 eps, scored 8.70<br />
+				<span class="lightLink">39,122 members</span>
+			</div>
+				</td>
+            </tr>
+            </table>
+<div class="spaceit"> <a href="?type=&limit=30">Next 30</a></div>
+<div class="spaceit">Rankings are updated twice a day. <a href="javascript:void(0);" onclick="window.open('info.php?go=topanime','topanime','menubar=no,scrollbars=no,status=no,width=500,height=280');">How do we rank shows?</a></div>
+</div>
+				<div class="adCenter600">
+				<div id="ad_promo">
+						<link href="http://cdn.myanimelist.net/css/ad-promo-wide.css" rel="stylesheet" type="text/css" />
+						<script type="text/javascript" src="http://cms.springboard.gorillanation.com/promotions/index/67/3/133/0/0/6"></script>
+						<script type="text/javascript" src="http://cdn.springboard.gorillanation.com/js_static/promotions/promotion_feed.js"></script>
+						</div>
+				</div>
+				
+</div>
+
+<div id="rightcontentunder">
+
+<a href="http://myanimelist.net/modules.php?go=faq">FAQ</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://myanimelist.net/about.php">About</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://myanimelist.net/about.php?go=contact">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://www.craveonline.com/termsofuse.php?site=www.MyAnimeList.net" target="_blank">Terms</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://www.craveonline.com/privacy.php?site=www.MyAnimeList.net" target="_blank">Privacy</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://myanimelist.net/modules.php?go=affiliates">Affiliates</a>
+	
+<div id="copyright">
+&copy; 2011 All Rights Reserved. MyAnimeList.net is a property of <a href="http://www.craveonline.com">CraveOnline Media</a>, LLC.<br /> <a href="http://www.craveonline.com">CraveOnline Media</a>, LLC is a division of <a href="http://www.atomiconline.com">AtomicOnline</a>, LLC, an <a href="http://www.evolvemediacorp.com">Evolve Media</a> Corp. company.</div>
+
+</div>
+
+</div>
+
+<!--  control container height -->
+<div style="clear:both;"></div>
+
+<!-- end rightbody -->
+</div>
+
+
+</div>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-369102-1");
+pageTracker._initData();
+pageTracker._trackPageview();
+</script>
+
+<!-- Begin comScore Tag -->
+<script>
+    document.write(unescape("%3Cscript src='" + (document.location.protocol == "https:" ? "https://sb" : "http://b") + ".scorecardresearch.com/beacon.js' %3E%3C/script%3E"));
+</script>
+
+<script>
+  COMSCORE.beacon({
+    c1:2,
+    c2:6036161,
+    c3:"",
+    c4:"",
+    c5:"",
+    c6:"",
+    c15:""
+  });
+</script>
+<noscript>
+  <img src="http://b.scorecardresearch.com/p?c1=2&c2=6036161&c3=&c4=&c5=&c6=&c15=&cj=1" />
+</noscript>
+<!-- End comScore Tag -->
+
+<!-- start Vibrant Media IntelliTXT script section -->
+<script type="text/javascript" src="http://myanimelist.us.intellitxt.com/intellitxt/front.asp?ipid=30532"></script>
+<!-- end Vibrant Media IntelliTXT script section -->
+	<script type="text/javascript" src="http://s.skimresources.com/js/7138X661721.skimlinks.js"></script>
+</body>
+</html>

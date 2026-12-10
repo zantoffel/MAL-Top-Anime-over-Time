@@ -1,0 +1,1080 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head>
+	<title>Top Anime - MyAnimeList.net</title>
+    <meta name="description" content="Create an account and start cataloging anime you've watched or manga you've read. Browse through our extensive anime and manga database. Get anime or manga suggestions, recommendations and reviews. View top rated anime and manga. Create anime and manga favorites. Tons more too." />
+    <meta name="keywords" content="anime, animelist, myanimelist, anime list, record Anime, log anime, catalog anime, anime reviews, top Aaime, top 10 anime, top anime movies, top anime series, top anime tv series, favorite anime characters, favorite anime, anime discussion, anime forums, anime information, manga series, manga information, manga series, top manga, mangalist, manga list, manga, manga reviews, voice actors, seiyuu" />
+	
+		<script type="text/javascript" src="http://myanimelist.net/js/jquery-compressed.js"></script>
+		
+		<link rel="stylesheet" type="text/css" href="http://myanimelist.net/css/myanimelistv6.css" />
+		
+	<link rel="stylesheet" type="text/css" href="http://myanimelist.net/css/dialog.css" />
+	<link rel="search" type="application/opensearchdescription+xml" href="http://myanimelist.net/plugins/myanimelist.xml" title="MyAnimeList" />
+	
+	<script type="text/javascript" src="http://myanimelist.net/js/myanimelistv5.js"></script>
+	
+		<script type="text/javascript" src="http://myanimelist.net/js/dimensions.js"></script>
+		<script type="text/javascript" src="http://myanimelist.net/js/jquery.hoverIntent.js"></script>
+			<script type="text/javascript" src="http://myanimelist.net/js/hoverinfo.1.js"></script>
+			
+		<link rel="stylesheet" href="http://myanimelist.net/thickbox/thickbox.css" type="text/css" media="screen" />
+		<script type="text/javascript" src="http://myanimelist.net/thickbox/thickbox.js"></script>
+		
+<link rel="shortcut icon" href="http://myanimelist.net/images/faviconv5.ico" />
+	
+</head>
+
+<body onload="">
+<div id="myanimelist">
+
+<div id="header_surround">
+    <div id="header_right">
+    	
+        <div style="padding-top: 21px; padding-right: 6px;">
+
+        <input type="text" class="inputtext" id="topSearchText" style="width: 220px;" onkeydown="return ts_checkEnter(event);" size="30" /> 
+        <select id="topSearchValue" class="inputtext" onchange="ts_selection();">
+        <option value="0">Anime</option>
+        <option value="1">Manga</option>
+        <option value="2">Characters</option>
+        <option value="6">Voice Actor</option>
+        <option value="3">Fansub Groups</option>
+        <option value="4">Clubs</option>
+        <option value="5">Users</option>
+        </select> <input type="button" class="inputButton" value="Search" onclick="ts_subSearch(5);" />
+        </form>
+        </div>
+        
+	</div>
+	<div id="header_left"><a href="http://myanimelist.net/" style="display: block; width: 300px; height: 49px;"></a></div>
+</div>
+
+<div id="leftcontent">
+
+	<div id="login">
+	<form name="loginForm" style="display: inline;" action="http://myanimelist.net/login.php" method="post" >
+
+	<div style="margin-bottom: 3px;">
+	
+	<div style="margin-bottom: 2px;">Username:</div>
+	<input type="text" name="username" class="inputtext" size="20">
+	<div style="margin-bottom: 2px; margin-top: 2px;">Password:</div>
+	<input type="password" name="password" class="inputtext" size="20">
+    <div style="margin-top: 2px;"><label><input type="checkbox" name="cookie" value="1"> Stay logged in?</label></div>
+    
+	</div>
+	
+	<input type="submit" name="submit" value="Login" class="inputButton">&nbsp;&nbsp;
+	<input type="button" onclick="document.location='http://myanimelist.net/register.php';" name="register" value="Register" class="inputButton">
+	
+	</form>
+	
+	</div>
+		
+	<ul style="padding: 0;">
+	<li><a href="http://myanimelist.net/">Home</a></li>
+	<li><a href="http://myanimelist.net/register.php">Register</a></li>
+    <li><a href="http://myanimelist.net/anime.php">Anime</a></li>
+    <li><a href="http://myanimelist.net/manga.php">Manga</a></li>
+    <li><a href="http://myanimelist.net/news.php">News</a></li>
+     <li><a href="http://myanimelist.net/voiceactor.php">Voice Actors</a></li>
+    <li><a href="http://myanimelist.net/fansub-groups.php">Fansub Groups</a></li>
+	<li><a href="http://myanimelist.net/topanime.php">Top Anime</a></li>
+    <li><a href="http://myanimelist.net/topmanga.php">Top Manga</a></li>
+	<li><a href="http://myanimelist.net/favorites.php">Top Favorites</a></li>
+	<li><a href="http://myanimelist.net/animereviews.php">Reviews</a></li>
+    <li><a href="http://myanimelist.net/forum/">Forums</a></li>
+    <li><a href="http://myanimelist.net/clubs.php">Clubs</a></li>
+	<li><a href="http://myanimelist.net/blog.php">Blogs</a></li>
+    <li><a href="http://myanimelist.net/users.php">Users</a></li>
+	</ul>
+	
+</div>
+<div id="rightbody">
+<div id="header">Top Anime</div><div id="rightcontent_nopad">
+	<div id="horiznav_nav">
+			<ul style="margin-right: 0; padding-right: 0;">
+			<li><a href="topanime.php" class="horiznav_active">All Anime</a></li>
+			<li><a  href="?type=tv">Top TV Series</a></li>
+			<li><a  href="?type=movie">Top Movies</a>
+			<li><a  href="?type=ova">Top OVAs</a>
+			<li><a  href="?type=special">Top Specials</a>
+			<li><a  href="?type=bypopularity">Most Popular</a>
+			</ul>
+	</div>
+	<div style="padding: 0 10px 10px 10px;">
+<div style="text-align: left; font-size: 14px;" class="normal_header">Top Anime Series</div><div class="borderClass" style="margin: 5px 0; font-size: 13px; text-align: left;"> <a href="?type=&limit=30">Next 30</a></div><table border="0" cellpadding="0" cellspacing="0" width="100%">
+    
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">1</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=44" class="hoverinfo_trigger" id="#area44" rel="#info44"><img src="http://myanimelist.net/images/anime/8/2807t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area44">
+	<div id="info44" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=44" class="hovertitle">Rurouni Kenshin: Tsuiokuhen (1999)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Taken by slavers when he was a child, Himura Kenshin is rescued only when an encounter with bandits kills off everyone but him. He is found by a master of the Divine Justice School of Swordmanship, a school so deadly that to train in it, means death for either the master or student, there can only b... <a href="http://myanimelist.net/anime.php?id=44">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> OVA</div>
+		<div><span class="dark_text">Episodes:</span> 4
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 9.01 <small>(scored by 1,505 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #1</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #57</div>
+		<div><span class="dark_text">Members:</span> 2,063</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=44" class="hoverinfo_trigger" id="#area44" rel="#info44"><strong>Rurouni Kenshin: Tsuiokuhen</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=44&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			OVA, 4 eps, scored 9.01<br />
+				<span class="lightLink">2,063 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">2</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=2001" class="hoverinfo_trigger" id="#area2001" rel="#info2001"><img src="http://myanimelist.net/images/anime/9/3823t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area2001">
+	<div id="info2001" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=2001" class="hovertitle">Tengen Toppa Gurren Lagann (2007)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">In a far away future, a great earthquake occurred, forcing the frightened people to flee underground. They came to live in caves, finding a new home and livelihood for hundreds of years. 
+In Jiha, the boy Simon working on further excavating the earth and make space for the growing village by chance... <a href="http://myanimelist.net/anime.php?id=2001">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 27
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.95 <small>(scored by 850 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #2</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #75</div>
+		<div><span class="dark_text">Members:</span> 1,766</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=2001" class="hoverinfo_trigger" id="#area2001" rel="#info2001"><strong>Tengen Toppa Gurren Lagann</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=2001&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 27 eps, scored 8.95<br />
+				<span class="lightLink">1,766 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">3</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1535" class="hoverinfo_trigger" id="#area1535" rel="#info1535"><img src="http://myanimelist.net/images/anime/10/3002t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1535">
+	<div id="info1535" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1535" class="hovertitle">Death Note (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">During just another normal day, Yagami Light stumbles upon a black notebook known as the Death Note. This notebook belongs to a shinigami, having the ability to kill anyone who has their name written in it. As the new owner of the Death Note, Light's true desires surface, yearning to cleanse the wor... <a href="http://myanimelist.net/anime.php?id=1535">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 37
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.91 <small>(scored by 3,699 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #3</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #4</div>
+		<div><span class="dark_text">Members:</span> 5,393</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1535" class="hoverinfo_trigger" id="#area1535" rel="#info1535"><strong>Death Note</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1535&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 37 eps, scored 8.91<br />
+				<span class="lightLink">5,393 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">4</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=2236" class="hoverinfo_trigger" id="#area2236" rel="#info2236"><img src="http://myanimelist.net/images/anime/10/3055t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area2236">
+	<div id="info2236" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=2236" class="hovertitle">Toki wo Kakeru Shoujo (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">When 17-year-old Makoto Konno gains the ability to, quite literally, &quot;leap&quot; backwards through time, she immediately sets about improving her grades and preventing personal mishaps. However, she soon realises that changing the past isn't as simple as it seems, and eventually, will have to r... <a href="http://myanimelist.net/anime.php?id=2236">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> Movie</div>
+		<div><span class="dark_text">Episodes:</span> 1
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.86 <small>(scored by 825 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #4</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #173</div>
+		<div><span class="dark_text">Members:</span> 1,252</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=2236" class="hoverinfo_trigger" id="#area2236" rel="#info2236"><strong>Toki wo Kakeru Shoujo</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=2236&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.86<br />
+				<span class="lightLink">1,252 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">5</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=19" class="hoverinfo_trigger" id="#area19" rel="#info19"><img src="http://myanimelist.net/images/anime/1/19t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area19">
+	<div id="info19" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=19" class="hovertitle">Monster (2004)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Kenzou Tenma, a Japanese brain surgeon in Germany, had it all: incredible skill at his work, a rich and beautiful fiancee, and a promising career at his hospital. However, after becoming disenchanted by hospital politics, he chose to save the life of a young boy who got shot in the head over the lif... <a href="http://myanimelist.net/anime.php?id=19">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 74
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.82 <small>(scored by 687 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #5</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #106</div>
+		<div><span class="dark_text">Members:</span> 1,530</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=19" class="hoverinfo_trigger" id="#area19" rel="#info19"><strong>Monster</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=19&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 74 eps, scored 8.82<br />
+				<span class="lightLink">1,530 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">6</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=121" class="hoverinfo_trigger" id="#area121" rel="#info121"><img src="http://myanimelist.net/images/anime/1/121t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area121">
+	<div id="info121" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=121" class="hovertitle">Fullmetal Alchemist (2003)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">The rules of alchemy state that to gain something, one must lose something of equal value. Alchemy is the process of taking apart and reconstructing an object into a different entity, with the rules of alchemy to govern this procedure. However, there exists an object that can bring any alchemist abo... <a href="http://myanimelist.net/anime.php?id=121">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 51
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.82 <small>(scored by 4,497 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #6</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #2</div>
+		<div><span class="dark_text">Members:</span> 5,821</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=121" class="hoverinfo_trigger" id="#area121" rel="#info121"><strong>Fullmetal Alchemist</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=121&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 51 eps, scored 8.82<br />
+				<span class="lightLink">5,821 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">7</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=245" class="hoverinfo_trigger" id="#area245" rel="#info245"><img src="http://myanimelist.net/images/anime/12/2782t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area245">
+	<div id="info245" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=245" class="hovertitle">Great Teacher Onizuka (1999)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Onizuka is an ex-biker and gang leader who has one goal, to become the greatest teacher. He learns of the power and respect possible as an intern teacher, using his strength and connections to get his students to respect him. Now, graduated, he gets a job at a prestigious private school to handle th... <a href="http://myanimelist.net/anime.php?id=245">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 43
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.79 <small>(scored by 1,450 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #7</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #52</div>
+		<div><span class="dark_text">Members:</span> 2,187</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=245" class="hoverinfo_trigger" id="#area245" rel="#info245"><strong>Great Teacher Onizuka</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=245&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 43 eps, scored 8.79<br />
+				<span class="lightLink">2,187 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">8</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=263" class="hoverinfo_trigger" id="#area263" rel="#info263"><img src="http://myanimelist.net/images/anime/10/2025t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area263">
+	<div id="info263" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=263" class="hovertitle">Hajime no Ippo (2000)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Ippo, a timid highschooler, is one day saved from being beaten up by Takamura, a boxer. Enthralled by Takamura's skills Ippo begins to learn boxing, soon finding love for the sport and a drive to challenge the boxing world. (Source: ANN)</div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 76
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.79 <small>(scored by 608 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #8</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #235</div>
+		<div><span class="dark_text">Members:</span> 960</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=263" class="hoverinfo_trigger" id="#area263" rel="#info263"><strong>Hajime no Ippo</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=263&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 76 eps, scored 8.79<br />
+				<span class="lightLink">960 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">9</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=849" class="hoverinfo_trigger" id="#area849" rel="#info849"><img src="http://myanimelist.net/images/anime/1/849t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area849">
+	<div id="info849" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=849" class="hovertitle">The Melancholy of Haruhi Suzumiya (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">On the first day of high school a beautiful girl named Haruhi Suzumiya introduces herself as having &quot;no interest in ordinary humans&quot;. She asks for any aliens, time travelers, sliders or espers  to join her. Watching her weird behavior is Kyon, a guy who sits in front of Haruhi and is the o... <a href="http://myanimelist.net/anime.php?id=849">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 14
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.78 <small>(scored by 3,324 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #9</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #6</div>
+		<div><span class="dark_text">Members:</span> 4,423</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=849" class="hoverinfo_trigger" id="#area849" rel="#info849"><strong>The Melancholy of Haruhi Suzumiya</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=849&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 14 eps, scored 8.78<br />
+				<span class="lightLink">4,423 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">10</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1" class="hoverinfo_trigger" id="#area1" rel="#info1"><img src="http://myanimelist.net/images/anime/1/1t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1">
+	<div id="info1" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1" class="hovertitle">Cowboy Bebop (1998)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Enter a world in the distant future, where Bounty Hunters rule the galaxies. Spike and Jet, bounty hunting partners, set out on journeys in an ever struggling effort to win bounty rewards (money) to survive. While travelling, they meet up with other very interesting people. Could Faye, the beautiful... <a href="http://myanimelist.net/anime.php?id=1">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 26
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.75 <small>(scored by 2,812 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #10</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #7</div>
+		<div><span class="dark_text">Members:</span> 3,947</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1" class="hoverinfo_trigger" id="#area1" rel="#info1"><strong>Cowboy Bebop</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.75<br />
+				<span class="lightLink">3,947 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">11</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=164" class="hoverinfo_trigger" id="#area164" rel="#info164"><img src="http://myanimelist.net/images/anime/1/164t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area164">
+	<div id="info164" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=164" class="hovertitle">Princess Mononoke</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">While fighting to save his village from the attack of a demon-god Ashitaka comes in contact with it and is inflicted with a deadly curse. In his search for a cure he is forced to leave his village forever and journey to the forest inhabited by animal gods. There he finds himself in the middle of a w... <a href="http://myanimelist.net/anime.php?id=164">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> Movie</div>
+		<div><span class="dark_text">Episodes:</span> 1
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.75 <small>(scored by 2,346 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #11</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #25</div>
+		<div><span class="dark_text">Members:</span> 2,980</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=164" class="hoverinfo_trigger" id="#area164" rel="#info164"><strong>Princess Mononoke</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=164&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.75<br />
+				<span class="lightLink">2,980 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">12</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=853" class="hoverinfo_trigger" id="#area853" rel="#info853"><img src="http://myanimelist.net/images/anime/1/853t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area853">
+	<div id="info853" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=853" class="hovertitle">Ouran High School Host Club (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Fujioka Haruhi won a scholarship to attend Ouran High, which is a school reserved for the rich and prestigious. Despite what other students may think of her, Haruhi cares little for physical appearances or the fact that she's a commoner. Unfortunately for Haruhi, her high school days took a turn whe... <a href="http://myanimelist.net/anime.php?id=853">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 26
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.75 <small>(scored by 2,797 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #13</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #10</div>
+		<div><span class="dark_text">Members:</span> 3,747</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=853" class="hoverinfo_trigger" id="#area853" rel="#info853"><strong>Ouran High School Host Club</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=853&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.75<br />
+				<span class="lightLink">3,747 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">13</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1575" class="hoverinfo_trigger" id="#area1575" rel="#info1575"><img src="http://myanimelist.net/images/anime/4/2779t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1575">
+	<div id="info1575" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1575" class="hovertitle">Code Geass - Hangyaku no Lelouch (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">After the invasion of Japan by the Brittannian Empire, the country is renamed to &quot;Area 11&quot;. The young Lelouch, a Brittannian student living in Japan, accidentally gets caught up in a local terrorist attack against Brittannia, reuniting with his childhood friend Suzaku as well as meeting th... <a href="http://myanimelist.net/anime.php?id=1575">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 25
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.75 <small>(scored by 1,840 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #14</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #26</div>
+		<div><span class="dark_text">Members:</span> 2,966</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1575" class="hoverinfo_trigger" id="#area1575" rel="#info1575"><strong>Code Geass - Hangyaku no Lelouch</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1575&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 25 eps, scored 8.75<br />
+				<span class="lightLink">2,966 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">14</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=199" class="hoverinfo_trigger" id="#area199" rel="#info199"><img src="http://myanimelist.net/images/anime/1/199t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area199">
+	<div id="info199" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=199" class="hovertitle">Spirited Away (2001)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">On their way to their new home, a young girl, Chihiro, and her parents stumble into what appears to be an abandoned theme park. But all is not as it seems, as the theme park is a resort for the gods, and not a place where humans are welcome. Chihiro must fend for herself and rescue her parents, as t... <a href="http://myanimelist.net/anime.php?id=199">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> Movie</div>
+		<div><span class="dark_text">Episodes:</span> 1
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.74 <small>(scored by 2,788 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #12</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #14</div>
+		<div><span class="dark_text">Members:</span> 3,408</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=199" class="hoverinfo_trigger" id="#area199" rel="#info199"><strong>Spirited Away</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=199&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.74<br />
+				<span class="lightLink">3,408 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">15</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=457" class="hoverinfo_trigger" id="#area457" rel="#info457"><img src="http://myanimelist.net/images/anime/4/2071t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area457">
+	<div id="info457" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=457" class="hovertitle">Mushishi (2005)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">They are neither plants nor animals. They differ from other forms of life such as the micro-organisms and the fungi. Instead they resemble the primeval body of life and are generally known as &quot;Mushi&quot;. Their existence and appearance are unknown to many and only a limited number of humans ar... <a href="http://myanimelist.net/anime.php?id=457">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 26
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.74 <small>(scored by 810 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #15</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #99</div>
+		<div><span class="dark_text">Members:</span> 1,575</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=457" class="hoverinfo_trigger" id="#area457" rel="#info457"><strong>Mushishi</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=457&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.74<br />
+				<span class="lightLink">1,575 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">16</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1689" class="hoverinfo_trigger" id="#area1689" rel="#info1689"><img src="http://myanimelist.net/images/anime/6/2483t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1689">
+	<div id="info1689" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1689" class="hovertitle">5 Centimeters per Second (2007)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Tono Takaki had to part from Shinohara Akari after the gradation from the elementary school. Despite their secret thoughts, only time has passed. One day, Takasi is going to see Akari in the heavy snow.
+
+This movie is a collection of three stories; the first episode, Okasho, shows the day of their... <a href="http://myanimelist.net/anime.php?id=1689">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> Movie</div>
+		<div><span class="dark_text">Episodes:</span> 3
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.68 <small>(scored by 699 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #16</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #185</div>
+		<div><span class="dark_text">Members:</span> 1,172</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1689" class="hoverinfo_trigger" id="#area1689" rel="#info1689"><strong>5 Centimeters per Second</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1689&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			Movie, 3 eps, scored 8.68<br />
+				<span class="lightLink">1,172 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">17</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=431" class="hoverinfo_trigger" id="#area431" rel="#info431"><img src="http://myanimelist.net/images/anime/13/2320t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area431">
+	<div id="info431" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=431" class="hovertitle">Howl's Moving Castle (2004)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">A plain young hatter named Sophie has her life changed when an evil witch transforms her into an old woman. Unable to face her family in such a condition, Sophie runs away in search of a way to become young again. Along the way, Sophie helps a turnip headed scarecrow, who repays her by leading her t... <a href="http://myanimelist.net/anime.php?id=431">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> Movie</div>
+		<div><span class="dark_text">Episodes:</span> 1
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.61 <small>(scored by 2,000 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #17</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #37</div>
+		<div><span class="dark_text">Members:</span> 2,524</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=431" class="hoverinfo_trigger" id="#area431" rel="#info431"><strong>Howl's Moving Castle</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=431&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.61<br />
+				<span class="lightLink">2,524 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">18</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1698" class="hoverinfo_trigger" id="#area1698" rel="#info1698"><img src="http://myanimelist.net/images/anime/2/2728t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1698">
+	<div id="info1698" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1698" class="hovertitle">Nodame Cantabile (2007)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">At a top music academy in Japan, Shinichi Chiaki's arrogance is matched only by his top-notch piano playing. But when Chiaki and the teacher get into a fight, he's demoted to the reject class. Chiaki is left to pursue his dream of being a composer while surrounded by a bunch of loser musicians and o... <a href="http://myanimelist.net/anime.php?id=1698">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 23
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.61 <small>(scored by 669 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #18</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #183</div>
+		<div><span class="dark_text">Members:</span> 1,195</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1698" class="hoverinfo_trigger" id="#area1698" rel="#info1698"><strong>Nodame Cantabile</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1698&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 23 eps, scored 8.61<br />
+				<span class="lightLink">1,195 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">19</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=578" class="hoverinfo_trigger" id="#area578" rel="#info578"><img src="http://myanimelist.net/images/anime/1/578t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area578">
+	<div id="info578" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=578" class="hovertitle">Grave of the Fireflies</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">In the latter part of World War II, a boy and his sister, orphaned when their mother is killed in the firebombing of Tokyo, are left to survive on their own in what remains of civilian life in Japan. The plot follows this boy and his sister as they do their best to survive in the Japanese countrysid... <a href="http://myanimelist.net/anime.php?id=578">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> Movie</div>
+		<div><span class="dark_text">Episodes:</span> 1
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.60 <small>(scored by 1,053 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #19</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #111</div>
+		<div><span class="dark_text">Members:</span> 1,506</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=578" class="hoverinfo_trigger" id="#area578" rel="#info578"><strong>Grave of the Fireflies</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=578&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			Movie, 1 eps, scored 8.60<br />
+				<span class="lightLink">1,506 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">20</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=72" class="hoverinfo_trigger" id="#area72" rel="#info72"><img src="http://myanimelist.net/images/anime/1/72t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area72">
+	<div id="info72" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=72" class="hovertitle">Full Metal Panic? Fumoffu (2003)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">It's back-to-school mayhem with Kaname Chidori and her war-freak classmate Sousuke Sagara as they encounter more misadventures in and out of Jindai High School. But when Kaname gets into some serious trouble, Sousuke takes the guise of Bonta-kun - the gun-wielding, butt-kicking mascot. And while he ... <a href="http://myanimelist.net/anime.php?id=72">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 12
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.59 <small>(scored by 2,046 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #20</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #30</div>
+		<div><span class="dark_text">Members:</span> 2,879</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=72" class="hoverinfo_trigger" id="#area72" rel="#info72"><strong>Full Metal Panic? Fumoffu</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=72&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 12 eps, scored 8.59<br />
+				<span class="lightLink">2,879 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">21</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1142" class="hoverinfo_trigger" id="#area1142" rel="#info1142"><img src="http://myanimelist.net/images/anime/1/1142t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1142">
+	<div id="info1142" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1142" class="hovertitle">Honey and Clover II (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">The sequel and final installment to the highly popular series once again delves into the life stories and love lives of Takemoto Yuuta, Mayama Takumi and Morita Shinobu. The story continues where the first season left off, after Takemoto`s self-discovery journey around Japan. Of course, the love tri... <a href="http://myanimelist.net/anime.php?id=1142">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 12
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.58 <small>(scored by 678 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #21</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #198</div>
+		<div><span class="dark_text">Members:</span> 1,117</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1142" class="hoverinfo_trigger" id="#area1142" rel="#info1142"><strong>Honey and Clover II</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1142&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 12 eps, scored 8.58<br />
+				<span class="lightLink">1,117 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">22</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1530" class="hoverinfo_trigger" id="#area1530" rel="#info1530"><img src="http://myanimelist.net/images/anime/1/1530t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1530">
+	<div id="info1530" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1530" class="hovertitle">Kanon (2006) (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Yuichi Aizawa returns to this city after seven years. In his childhood, he often visited it, but something happend in the past which caused him to block out his memories of the events of seven years ago. On the day after he gets settled in, he meets a girl carrying a backpack with wings on it. Her n... <a href="http://myanimelist.net/anime.php?id=1530">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 24
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.57 <small>(scored by 1,062 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #22</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #73</div>
+		<div><span class="dark_text">Members:</span> 1,806</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1530" class="hoverinfo_trigger" id="#area1530" rel="#info1530"><strong>Kanon (2006)</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1530&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 24 eps, scored 8.57<br />
+				<span class="lightLink">1,806 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">23</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1889" class="hoverinfo_trigger" id="#area1889" rel="#info1889"><img src="http://myanimelist.net/images/anime/2/3750t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1889">
+	<div id="info1889" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1889" class="hovertitle">Higurashi no Naku Koro ni Kai (2007)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Sequel to Higurashi no Naku Koro ni.
+
+Kai (解) means solution, and the anime will consist of the last two solution arcs &quot;Minagoroshi-hen (Massacre Chapter)&quot; and &quot;Matsuribayashi-hen (Festival Accompanying Chapter)&quot;.
+
+The Kai series will also consist of an anime exclusive stor... <a href="http://myanimelist.net/anime.php?id=1889">read more</a></div>
+		<div><span class="dark_text">Status:</span> Currently Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 24
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.57 <small>(scored by 459 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #23</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #170</div>
+		<div><span class="dark_text">Members:</span> 1,267</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1889" class="hoverinfo_trigger" id="#area1889" rel="#info1889"><strong>Higurashi no Naku Koro ni Kai</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1889&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 24 eps, scored 8.57<br />
+				<span class="lightLink">1,267 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">24</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=24" class="hoverinfo_trigger" id="#area24" rel="#info24"><img src="http://myanimelist.net/images/anime/1/24t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area24">
+	<div id="info24" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=24" class="hovertitle">School Rumble (2004)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Tsukamoto Tenma is an ordinary 2nd year high school student who has fallen in love with one of her classmates, Karasuma Ooji. However, currently she is unable to confess her feelings to him. To make things worse, she found out that Karasuma is transferring to another school in a year. On the other h... <a href="http://myanimelist.net/anime.php?id=24">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 26
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.55 <small>(scored by 1,499 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #24</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #41</div>
+		<div><span class="dark_text">Members:</span> 2,406</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=24" class="hoverinfo_trigger" id="#area24" rel="#info24"><strong>School Rumble</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=24&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.55<br />
+				<span class="lightLink">2,406 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">25</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=777" class="hoverinfo_trigger" id="#area777" rel="#info777"><img src="http://myanimelist.net/images/anime/3/3449t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area777">
+	<div id="info777" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=777" class="hovertitle">Hellsing Ultimate (2006)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Vampires exist. It is the duty of Hellsing, an organization sponsored by the British government, to hide that frightening fact and protect the blissfully unaware populace. Along with its own personal army, Hellsing also has secret weapons. Alucard, an incredibly powerful vampire, has been controlled... <a href="http://myanimelist.net/anime.php?id=777">read more</a></div>
+		<div><span class="dark_text">Status:</span> Currently Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> OVA</div>
+		<div><span class="dark_text">Episodes:</span> ?
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.55 <small>(scored by 1,065 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #25</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #85</div>
+		<div><span class="dark_text">Members:</span> 1,723</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=777" class="hoverinfo_trigger" id="#area777" rel="#info777"><strong>Hellsing Ultimate</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=777&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			OVA, ? eps, scored 8.55<br />
+				<span class="lightLink">1,723 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">26</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1818" class="hoverinfo_trigger" id="#area1818" rel="#info1818"><img src="http://myanimelist.net/images/anime/8/2743t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1818">
+	<div id="info1818" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1818" class="hovertitle">Claymore (2007)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">In a world constantly haunted by demonic predators known as &quot;Youma&quot;, the everyday life of humans is full of fear and suspicion, as these monsters easily blend into human society to hunt their hapless prey. However, in this world, there is also a mysterious organization, employing half-huma... <a href="http://myanimelist.net/anime.php?id=1818">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 26
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.55 <small>(scored by 1,819 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #26</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #18</div>
+		<div><span class="dark_text">Members:</span> 3,218</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1818" class="hoverinfo_trigger" id="#area1818" rel="#info1818"><strong>Claymore</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1818&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 26 eps, scored 8.55<br />
+				<span class="lightLink">3,218 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">27</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=2605" class="hoverinfo_trigger" id="#area2605" rel="#info2605"><img src="http://myanimelist.net/images/anime/3/3517t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area2605">
+	<div id="info2605" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=2605" class="hovertitle">Sayonara Zetsubou Sensei (2007)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Itoshiki Nozomu is the world's most negative person. To his way of thinking, there is no hope or meaning in this existence. Even the three kanji of his name become the two-kanji word zetsubou, &quot;despair&quot;, when compressed. What an ironic twist of fate, then, that he becomes teacher to a clas... <a href="http://myanimelist.net/anime.php?id=2605">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 12
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.54 <small>(scored by 659 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #27</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #145</div>
+		<div><span class="dark_text">Members:</span> 1,378</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=2605" class="hoverinfo_trigger" id="#area2605" rel="#info2605"><strong>Sayonara Zetsubou Sensei</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=2605&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 12 eps, scored 8.54<br />
+				<span class="lightLink">1,378 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">28</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=16" class="hoverinfo_trigger" id="#area16" rel="#info16"><img src="http://myanimelist.net/images/anime/1/16t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area16">
+	<div id="info16" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=16" class="hovertitle">Honey and Clover (2005)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Takemoto Yuuta, Mayama Takumi, and Morita Shinobu are college students who share the small apartment. Even though they live in poverty, the three of them are able to obtain pleasure through small things in life. The story follows these characters' life stories as poor college students, as well as th... <a href="http://myanimelist.net/anime.php?id=16">read more</a></div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 24
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.50 <small>(scored by 1,010 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #28</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #78</div>
+		<div><span class="dark_text">Members:</span> 1,748</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=16" class="hoverinfo_trigger" id="#area16" rel="#info16"><strong>Honey and Clover</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=16&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 24 eps, scored 8.50<br />
+				<span class="lightLink">1,748 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">29</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=1887" class="hoverinfo_trigger" id="#area1887" rel="#info1887"><img src="http://myanimelist.net/images/anime/12/3830t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area1887">
+	<div id="info1887" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=1887" class="hovertitle">Lucky ☆ Star (2007)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">Having fun in school, doing homework together, cooking and eating, playing videogames, watching anime. All those little things make up the daily life of the anime- and chocolate-loving Izumi Konata and her friends. Sometimes relaxing but more than often simply funny! 
+ -From AniDB</div>
+		<div><span class="dark_text">Status:</span> Finished Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> 24
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.50 <small>(scored by 1,444 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #29</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #31</div>
+		<div><span class="dark_text">Members:</span> 2,705</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=1887" class="hoverinfo_trigger" id="#area1887" rel="#info1887"><strong>Lucky ☆ Star</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=1887&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, 24 eps, scored 8.50<br />
+				<span class="lightLink">2,705 members</span>
+			</div>
+				</td>
+            </tr>
+            
+            <tr>
+				<td class="borderClass" style="border-width: 0 0 1px 0;" align="center" valign="top" width="30"><span style="font-weight: bold; font-size: 24px;" class="lightLink">30</span></td>
+              <td class="borderClass" align="center" width="50">
+			  <div class="picSurround"><a href="anime.php?id=21" class="hoverinfo_trigger" id="#area21" rel="#info21"><img src="http://myanimelist.net/images/anime/9/2892t.jpg" border="0"></a></div></td><td class="borderClass" align="left" valign="top">
+			 
+	<div id="area21">
+	<div id="info21" class="hoverinfo">
+	
+		<div><a href="http://myanimelist.net/anime.php?id=21" class="hovertitle">One Piece (1999)</a></div>								
+		<div class="spaceit" style="margin-top: 8px;">22 years ago, the legendary pirate Gol D. Roger, departed the world leaving behind the treasure One Piece for any who are worthy enough to find it. He who finds this treasure would be granted the title &quot;Pirate King&quot;. Amazed by this news, the young Monkey D. Luffy sets out on a journey to f... <a href="http://myanimelist.net/anime.php?id=21">read more</a></div>
+		<div><span class="dark_text">Status:</span> Currently Airing</div>
+		<div class="spaceit"><span class="dark_text">Type:</span> TV</div>
+		<div><span class="dark_text">Episodes:</span> ?
+		</div>
+		
+		<div class="spaceit"><span class="dark_text">Score:</span> 8.49 <small>(scored by 2,276 users)</small></div>
+		<div><span class="dark_text">Ranked:</span> #30</div>
+		<div class="spaceit"><span class="dark_text">Popularity:</span> #27</div>
+		<div><span class="dark_text">Members:</span> 2,965</div>
+	
+	</div>
+	</div>
+	
+			 <a href="anime.php?id=21" class="hoverinfo_trigger" id="#area21" rel="#info21"><strong>One Piece</strong></a> <a href="http://myanimelist.net/panel.php?keepThis=true&go=add&selected_series_id=21&hidenav=1&hideheader=1&TB_iframe=true&height=420&width=790" title="Quick Add Anime to My List" class="thickbox"><img src="http://myanimelist.net/images/add_mylist.gif" align="absbottom"  alt="Quick Add"></a>
+			 <div class="spaceit_pad">
+			TV, ? eps, scored 8.49<br />
+				<span class="lightLink">2,965 members</span>
+			</div>
+				</td>
+            </tr>
+            </table><div class="borderClass" style="margin: 5px 0; font-size: 13px; text-align: left;"> <a href="?type=&limit=30">Next 30</a></div><div class="spaceit">Rankings are updated every hour. <a href="javascript:void(0);" onclick="window.open('info.php?go=topanime','topanime','menubar=no,scrollbars=no,status=no,width=375,height=250');">What method do we use?</a></div>
+
+</div>
+</div>
+
+<div id="rightcontentunder">
+
+<a href="http://myanimelist.net/modules.php?go=faq">FAQ</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://myanimelist.net/about.php">About</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://myanimelist.net/donations.php">Donate</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://myanimelist.net/about.php?go=contact">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="http://myanimelist.net/modules.php?go=affiliates">Affiliates</a>
+	
+<div id="copyright">Produced by Garrett Gyssler<br />MyAnimeList.net &copy; 2007</div>
+
+
+</div>
+</div>
+
+<!-- end rightbody -->
+</div>
+
+</div>
+
+<script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+</script>
+<script type="text/javascript">
+_uacct = "UA-369102-1";
+urchinTracker();
+</script>
+
+</body>
+</html>
+
