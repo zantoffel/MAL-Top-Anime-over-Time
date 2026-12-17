@@ -243,35 +243,55 @@ def build_dashboard_payload(
     else:
         work["_aired"] = "–"
 
-    # Pro Kalendermonat genau einen Snapshot behalten (bei Mehrfach-Scrapes den vollständigsten, dann neuesten)
+    # Alle Seiten (p1/p2/p3) desselben Kalendermonats zusammenführen!
+    # Grund: Die Wayback Machine archiviert topanime.php (p1), ?limit=50 (p2) und
+    # ?limit=100 (p3) oft an unterschiedlichen Tagen desselben Monats. Eine Filterung
+    # auf genau ein exaktes snapshot_date würde p1 wegwerfen oder ganze Monate verlieren.
     work["_ym"] = work["_date"].dt.to_period("M").astype(str)
-    snap_stats = (
-        work.groupby(["_ym", "_date"], as_index=False)
-        .size()
-        .rename(columns={"size": "_rows"})
-        .sort_values(by=["_ym", "_rows", "_date"], ascending=[True, False, False])
-        .drop_duplicates(subset=["_ym"], keep="first")
+    days_per_month = work.groupby("_ym")["_date"].nunique()
+    merged_months = int((days_per_month > 1).sum())
+
+    rows_before_dedup = len(work)
+    # Neuestes Datum je (Monat, Rang) und (Monat, mal_id) bevorzugen, um Doppelzählungen
+    # bei kleinen Rangverschiebungen zwischen p1-Tag und p2-Tag sauber zu bereinigen.
+    work = work.sort_values(
+        by=["_ym", "_date", "_rank"],
+        ascending=[True, False, True],
+        kind="mergesort",
     )
-    chosen_dates = set(snap_stats["_date"].tolist())
-    work = work[work["_date"].isin(chosen_dates)].copy()
+    work = work.drop_duplicates(subset=["_ym", "_rank"], keep="first")
+    work = work.drop_duplicates(subset=["_ym", "_mal_id"], keep="first")
+    dedup_overlap_rows = rows_before_dedup - len(work)
 
-    # Falls innerhalb desselben Snapshots ein Rang/mal_id doppelt auftaucht, sauber deduplizieren
-    work = work.sort_values(by=["_date", "_rank"], kind="mergesort")
-    work = work.drop_duplicates(subset=["_date", "_mal_id"], keep="first")
-    work = work.drop_duplicates(subset=["_date", "_rank"], keep="first")
+    if merged_months > 0:
+        print(
+            f"[INFO] {merged_months} Monate hatten p1/p2/p3 an verschiedenen Archiv-Tagen "
+            f"und wurden monatsweise zusammengeführt ({dedup_overlap_rows} Überlappungen bereinigt)."
+        )
 
-    unique_dates = sorted(work["_date"].unique().tolist())
-    date_to_idx: Dict[Any, int] = {d: i for i, d in enumerate(unique_dates)}
-    dates_str = [pd.Timestamp(d).strftime("%Y-%m-%d") for d in unique_dates]
+    unique_yms = sorted(work["_ym"].unique().tolist())
+    ym_to_idx: Dict[str, int] = {ym: i for i, ym in enumerate(unique_yms)}
+    # Einheitliche Monatsachse (erster Tag des Monats) verhindert Datums-Sprünge
+    dates_str = [f"{ym}-01" for ym in unique_yms]
     years = sorted({int(s[:4]) for s in dates_str})
 
-    work["_m_idx"] = work["_date"].map(date_to_idx).astype(int)
+    work["_m_idx"] = work["_ym"].map(ym_to_idx).astype(int)
 
-    # Verfügbare Tiefe pro Monat berechnen (für saubere Cutoffs ohne 2015-Sprung)
-    date_max_rank: List[int] = [0] * len(unique_dates)
-    counts_by_month = work.groupby("_m_idx")["_rank"].count().to_dict()
-    for m_idx, cnt in counts_by_month.items():
-        date_max_rank[int(m_idx)] = int(cnt)
+    # Tatsächliche Abdeckung von der Spitze her prüfen (verhindert, dass p2+p3 ohne p1
+    # fälschlich als „100 Einträge = vollständige Top 100“ durchrutschen).
+    date_max_rank: List[int] = [0] * len(unique_yms)
+    for m_idx, grp in work.groupby("_m_idx"):
+        ranks_set = set(grp["_rank"].tolist())
+        if not any(r in ranks_set for r in range(1, 6)):
+            date_max_rank[int(m_idx)] = 0
+            continue
+        best_cov = 0
+        for c in (10, 25, 50, 100, 150):
+            present = sum(1 for r in ranks_set if 1 <= r <= c)
+            need = c if c <= 10 else int(c * 0.9)
+            if present >= need:
+                best_cov = c
+        date_max_rank[int(m_idx)] = best_cov
 
     # Globales All-Time-Macht-Ranking der Franchises für stabile, konsistente Farben
     work["_global_pow"] = np.power(
@@ -344,7 +364,7 @@ def build_dashboard_payload(
     # Kompakte Monats-Records: records[m] = [[f_idx, e_idx, rank, score|null, members|null], ...]
     # zip() über die Spaltenlisten vermeidet das pandas-itertuples()-Verhalten,
     # bei dem Spaltennamen mit führendem Unterstrich (z. B. '_m_idx') umbenannt werden.
-    records: List[List[List[Any]]] = [[] for _ in range(len(unique_dates))]
+    records: List[List[List[Any]]] = [[] for _ in range(len(unique_yms))]
     rec_df = work.sort_values(by=["_m_idx", "_rank"], kind="mergesort")
     for m_idx, fid, mal_id, rank_val, score_raw, members_raw in zip(
         rec_df["_m_idx"].tolist(),
@@ -1412,8 +1432,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const metric = state.metric;
       const exp = META.power_exponent;
 
-      // Mindestanforderung für einen vollständigen Monat (verhindert Sprung-Artefakte)
+      // Mindestanforderung für einen vollständigen Monat (verhindert Sprung-Artefakte
+      // und blockiert Monate, in denen z. B. p1 fehlt und nur p2+p3 vorliegen)
       const minRequired = cutoff <= 10 ? cutoff : Math.floor(cutoff * 0.9);
+      const topGuard = Math.min(5, cutoff);
 
       const validMonths = [];
       let totalInRange = 0;
@@ -1423,7 +1445,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const y = parseInt(DATES[m].slice(0, 4), 10);
         if (y < state.fromYear || y > state.toYear) continue;
         totalInRange++;
-        if (DATE_MAX_RANK[m] >= minRequired) {
+
+        const recs = RECORDS[m];
+        let inCutoff = 0;
+        let hasTop = false;
+        for (let r = 0; r < recs.length; r++) {
+          const rk = recs[r][2];
+          if (rk <= cutoff) {
+            inCutoff++;
+            if (rk <= topGuard) hasTop = true;
+          } else {
+            break; // RECORDS sind nach rank sortiert
+          }
+        }
+
+        if (hasTop && inCutoff >= minRequired) {
           validMonths.push(m);
         } else {
           skippedCount++;
